@@ -43,9 +43,8 @@ accidentally, while still fitting into existing operational workflows.
 ### Investment platform
 
 I architected and delivered a customer-facing investment platform for digital gold and unlisted
-equities. The work extended existing transaction engines into new products rather than building a
-separate stack, which kept consistency in balances, orders, and reporting. It also opened a new
-revenue stream for the business.
+equities. The work extended existing transaction engines into new investment products rather than
+building a separate stack, which kept consistency in balances, orders, and reporting.
 
 ## Design decisions
 
