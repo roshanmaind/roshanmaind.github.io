@@ -3,12 +3,47 @@ import BaseLayout from "./BaseLayout.astro";
 
 const { frontmatter } = Astro.props;
 const { title, description, company, period } = frontmatter;
+
+const caseStudies = [
+  { href: "/work/agentic-platform/", title: "Agentic AI infrastructure" },
+  { href: "/work/fintech-platform/", title: "Fintech platform engineering" },
+  { href: "/work/logistics-telemetry/", title: "Logistics and telemetry systems" },
+];
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+const related = caseStudies.filter((item) => item.href !== currentPath);
 ---
 
-<BaseLayout title={`${title} — Roshan Maind`} description={description}>
+<BaseLayout
+  title={`${title} — Roshan Maind`}
+  description={description}
+  breadcrumbs={[
+    { name: "Work", path: "/work/" },
+    { name: title, path: currentPath },
+  ]}
+>
   <article class="prose">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/work/">Work</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{title}</span>
+    </nav>
     <p class="eyebrow">{company} · {period}</p>
     <h1>{title}</h1>
     <slot />
   </article>
+
+  <nav class="related-work" aria-label="More case studies">
+    <p class="eyebrow">More work</p>
+    <ul>
+      {related.map((item) => (
+        <li>
+          <a href={item.href}>
+            {item.title} <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </BaseLayout>

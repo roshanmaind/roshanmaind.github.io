@@ -2,6 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 
+const site = "https://roshanmaind.github.io";
+
 const caseStudies = [
   {
     href: "/work/agentic-platform/",
@@ -54,6 +56,22 @@ const principles = [
 <BaseLayout
   title="Selected work — Roshan Maind"
   description="Public-safe case studies on agentic AI infrastructure, fintech platforms, and logistics and telemetry systems."
+  schema={{
+    "@type": "CollectionPage",
+    "@id": `${site}/work/#collection`,
+    url: `${site}/work/`,
+    name: "Selected work — Roshan Maind",
+    isPartOf: { "@id": `${site}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: caseStudies.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: new URL(item.href, site).toString(),
+        name: item.title,
+      })),
+    },
+  }}
 >
   <section class="hero work-hero">
     <div>

@@ -1,11 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+
+const site = "https://roshanmaind.github.io";
 ---
 
 <BaseLayout
   title="Contact — Roshan Maind"
   description="Contact Roshan Maind via email or LinkedIn for engineering roles, collaborations, or detailed resume requests."
+  schema={{
+    "@type": "ContactPage",
+    "@id": `${site}/contact/#contact`,
+    url: `${site}/contact/`,
+    name: "Contact — Roshan Maind",
+    isPartOf: { "@id": `${site}/#website` },
+    mainEntity: { "@id": `${site}/#person` },
+  }}
 >
   <section class="hero">
     <p class="eyebrow">Contact</p>
@@ -27,14 +37,14 @@ import Icon from "../components/Icon.astro";
       </button>
     </div>
 
-    <a class="contact-card" href="https://www.linkedin.com/in/roshan-maind-883507176/" data-reveal style="--i:1">
+    <a class="contact-card" rel="me" href="https://www.linkedin.com/in/roshan-maind-883507176/" data-reveal style="--i:1">
       <span class="contact-icon"><Icon name="linkedin" size={19} /></span>
       <h3>LinkedIn</h3>
       <p>linkedin.com/in/roshan-maind-883507176</p>
       <span class="card-link">Open profile <Icon name="arrow-up-right" size={15} /></span>
     </a>
 
-    <a class="contact-card" href="https://github.com/roshanmaind" data-reveal style="--i:2">
+    <a class="contact-card" rel="me" href="https://github.com/roshanmaind" data-reveal style="--i:2">
       <span class="contact-icon"><Icon name="github" size={19} /></span>
       <h3>GitHub</h3>
       <p>github.com/roshanmaind</p>

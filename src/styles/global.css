@@ -186,14 +186,14 @@ a:hover {
   gap: 0.6rem;
 }
 
-nav {
+.site-header nav {
   display: flex;
   align-items: center;
   gap: 0.15rem;
   font-size: 0.9rem;
 }
 
-nav a {
+.site-header nav a {
   padding: 0.42rem 0.68rem;
   border-radius: 0.5rem;
   color: var(--muted);
@@ -201,8 +201,8 @@ nav a {
   transition: color 140ms ease, background 140ms ease;
 }
 
-nav a:hover,
-nav a[aria-current="page"] {
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
   background: var(--surface-muted);
   color: var(--text);
 }
@@ -1007,6 +1007,57 @@ p {
   font-size: 0.94rem;
 }
 
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--text);
+}
+
+.related-work {
+  max-width: 740px;
+  margin: 3.2rem 0 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.related-work ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-work a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.related-work a:hover {
+  color: var(--accent);
+}
+
 .prose {
   max-width: 740px;
 }
@@ -1440,13 +1491,13 @@ p {
     justify-content: space-between;
   }
 
-  nav {
+  .site-header nav {
     flex: 1;
     overflow-x: auto;
     padding-bottom: 0.1rem;
   }
 
-  nav a {
+  .site-header nav a {
     padding: 0.38rem 0.55rem;
     white-space: nowrap;
   }

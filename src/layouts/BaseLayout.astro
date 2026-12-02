@@ -6,16 +6,35 @@ interface Props {
   title: string;
   description?: string;
   path?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  noindex?: boolean;
+  profilePage?: boolean;
+  breadcrumbs?: { name: string; path: string }[];
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
   description = "Roshan Maind — senior backend engineer building AI infrastructure, distributed systems, and developer platforms.",
   path = Astro.url.pathname,
+  image = "/og.png",
+  imageAlt = "Roshan Maind — Senior Backend Engineer",
+  imageWidth = 1200,
+  imageHeight = 630,
+  noindex = false,
+  profilePage = false,
+  breadcrumbs,
+  schema,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://roshanmaind.github.io");
 const canonical = new URL(path, site);
+const imageUrl = new URL(image, site);
+const personId = new URL("/#person", site).toString();
+const websiteId = new URL("/#website", site).toString();
 
 const nav = [
   { href: "/work/", label: "Work" },
@@ -27,16 +46,87 @@ const nav = [
 const isActive = (href: string) => path === href || path.startsWith(href);
 
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: "Roshan Maind",
   jobTitle: "Senior Backend Engineer",
-  worksFor: { "@type": "Organization", name: "BitGo" },
+  worksFor: {
+    "@type": "Organization",
+    name: "BitGo",
+    url: "https://www.bitgo.com/",
+  },
   url: site.toString(),
+  image: new URL("/roshan.jpg", site).toString(),
+  description:
+    "Senior backend engineer building AI infrastructure, distributed systems, and developer platforms.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "AI infrastructure",
+    "Distributed systems",
+    "Developer platforms",
+    "Backend engineering",
+    "Agentic systems",
+    "Kubernetes",
+    "gRPC",
+  ],
   sameAs: [
     "https://github.com/roshanmaind",
     "https://www.linkedin.com/in/roshan-maind-883507176/",
   ],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: site.toString(),
+  name: "Roshan Maind",
+  alternateName: "roshanmaind.github.io",
+  description:
+    "Personal site of Roshan Maind: backend engineering, AI infrastructure, distributed systems, and selected work.",
+  inLanguage: "en",
+  author: { "@id": personId },
+};
+
+const pageSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const breadcrumbItems = breadcrumbs ?? [];
+const profileSchema = profilePage
+  ? [
+      {
+        "@type": "ProfilePage",
+        "@id": `${canonical.toString()}#profile`,
+        url: canonical.toString(),
+        name: title,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": personId },
+        mainEntity: { "@id": personId },
+      },
+    ]
+  : [];
+const breadcrumbSchema = breadcrumbItems.length
+  ? [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical.toString()}#breadcrumbs`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.toString() },
+          ...breadcrumbItems.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 2,
+            name: item.name,
+            item: new URL(item.path, site).toString(),
+          })),
+        ],
+      },
+    ]
+  : [];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [person, website, ...profileSchema, ...breadcrumbSchema, ...pageSchema],
 };
 ---
 
@@ -48,13 +138,32 @@ const person = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Roshan Maind" />
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+    />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="me" href="https://github.com/roshanmaind" />
+    <link rel="me" href="https://www.linkedin.com/in/roshan-maind-883507176/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Roshan Maind" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content={imageUrl.toString()} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl.toString()} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="theme-color" content="#f7f6f3" />
     <script is:inline>
       (() => {
@@ -66,7 +175,7 @@ const person = {
         } catch {}
       })();
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <div class="page-bg" aria-hidden="true"></div>
@@ -109,8 +218,8 @@ const person = {
         </div>
 
         <div class="footer-links">
-          <a href="https://github.com/roshanmaind"><Icon name="github" size={16} /> GitHub</a>
-          <a href="https://www.linkedin.com/in/roshan-maind-883507176/">
+          <a rel="me" href="https://github.com/roshanmaind"><Icon name="github" size={16} /> GitHub</a>
+          <a rel="me" href="https://www.linkedin.com/in/roshan-maind-883507176/">
             <Icon name="linkedin" size={16} /> LinkedIn
           </a>
           <a href="mailto:roshanfmaind@gmail.com"><Icon name="mail" size={16} /> Email</a>
