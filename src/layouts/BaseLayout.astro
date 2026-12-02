@@ -1,0 +1,81 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title,
+  description = "Roshan Maind — senior backend engineer building AI infrastructure, distributed systems, and developer platforms.",
+  path = Astro.url.pathname,
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://roshanmaind.github.io");
+const canonical = new URL(path, site);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Roshan Maind",
+  jobTitle: "Senior Backend Engineer",
+  worksFor: { "@type": "Organization", name: "BitGo" },
+  url: site.toString(),
+  sameAs: [
+    "https://github.com/roshanmaind",
+    "https://www.linkedin.com/in/roshan-maind-883507176/",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Roshan Maind" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">Roshan Maind</a>
+        <nav aria-label="Main">
+          <a href="/work/">Work</a>
+          <a href="/experience/">Experience</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© {new Date().getFullYear()} Roshan Maind</p>
+        <p class="footer-links">
+          <a href="https://github.com/roshanmaind">GitHub</a>
+          <a href="https://www.linkedin.com/in/roshan-maind-883507176/">LinkedIn</a>
+          <a href="mailto:roshanfmaind@gmail.com">Email</a>
+        </p>
+        <p class="fineprint">
+          Selected work is described at a level that respects employer confidentiality.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

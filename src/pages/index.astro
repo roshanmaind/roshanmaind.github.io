@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const selected = [
+  {
+    href: "/work/agentic-platform/",
+    meta: "BitGo · 2025–present",
+    title: "Agentic AI infrastructure",
+    blurb:
+      "Sandboxed execution, task-swappable harnesses, automated code review, and evaluation for production AI agents.",
+  },
+  {
+    href: "/work/fintech-platform/",
+    meta: "InCred Money · 2024–2025",
+    title: "Fintech platform engineering",
+    blurb:
+      "KYC modules, gRPC microservices, regulated approval flows, and a customer-facing investments platform.",
+  },
+  {
+    href: "/work/logistics-telemetry/",
+    meta: "Hopstack · PDRL · 2018–2024",
+    title: "Logistics and telemetry systems",
+    blurb:
+      "Warehouse automation, serverless analytics, live UAV control, and embedded flight-controller software.",
+  },
+  {
+    href: "https://github.com/roshanmaind/digit-recognizer",
+    meta: "Open source · C++ / CUDA",
+    title: "Digit Recognizer",
+    blurb:
+      "A feed-forward neural network written from scratch, with custom CUDA kernels and an OpenGL interface.",
+  },
+];
+---
+
+<BaseLayout
+  title="Roshan Maind — Senior Backend Engineer"
+  description="Senior backend engineer at BitGo building AI infrastructure, distributed systems, and developer platforms."
+>
+  <section class="hero">
+    <p class="eyebrow">Senior Backend Engineer</p>
+    <h1>Building infrastructure for AI agents, distributed systems, and developer platforms.</h1>
+    <p class="lead">
+      I’m Roshan Maind, a backend engineer at BitGo. I turn experimental AI workflows into
+      reliable production systems, and I care about clear interfaces, failure handling, and
+      measurable outcomes.
+    </p>
+    <div class="actions">
+      <a class="button" href="/work/">View selected work</a>
+      <a class="button secondary" href="/experience/">Experience</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-work">
+    <h2 id="selected-work">Selected work</h2>
+    <div class="cards">
+      {selected.map((item) => (
+        <a class="card" href={item.href}>
+          <span class="meta">{item.meta}</span>
+          <h3>{item.title}</h3>
+          <p>{item.blurb}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="background">
+    <h2 id="background">Background</h2>
+    <p>
+      Seven years of backend experience across AI infrastructure, fintech, logistics, and UAV
+      telemetry. I’ve worked at BitGo, InCred Money, Hopstack, and PDRL, and I’m a named inventor
+      on a warehouse computer-vision patent.
+    </p>
+    <p>
+      <a href="/about/">More about me</a> · <a href="/contact/">Get in touch</a>
+    </p>
+  </section>
+</BaseLayout>

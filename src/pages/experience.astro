@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const roles = [
+  {
+    company: "BitGo",
+    title: "Senior Backend Engineer, Velocity & AI Platform",
+    period: "October 2025 – Present",
+    location: "Bengaluru, India",
+    bullets: [
+      "Build the internal agentic infrastructure platform: sandboxed execution on Kubernetes, a task-swappable harness layer, and developer agents that convert issues into pull requests.",
+      "Designed automated code review that grades pull requests against per-repository security, accuracy, and quality rubrics, with feedback loops from production incidents.",
+      "Built an evaluation framework for comparing agents on cost, accuracy, and latency, and led the migration to a model-agnostic agent runtime.",
+      "Worked on an entity-linked knowledge graph and CI/CD modernization across the engineering organization.",
+    ],
+  },
+  {
+    company: "InCred Money",
+    title: "Software Engineer II → Software Engineer III",
+    period: "March 2024 – September 2025",
+    location: "Pune, India",
+    bullets: [
+      "Owned the architecture and delivery of end-to-end KYC modules across the platform.",
+      "Led the migration of backend services to a gRPC-based microservices architecture, with CI/CD on Kubernetes, ArgoCD, and Jenkins.",
+      "Rebuilt access control and governance infrastructure, including a two-step review system for regulated KYC and financial approvals.",
+      "Delivered a customer-facing investment platform for digital gold and unlisted equities, extending existing transaction engines into new products.",
+    ],
+  },
+  {
+    company: "Hopstack",
+    title: "Software Development Engineer I → II, Platform Engineer",
+    period: "August 2021 – February 2024",
+    location: "Bengaluru, India",
+    bullets: [
+      "Architected serverless workflows and self-serve analytics on AWS for tenant businesses and their end clients.",
+      "Built a warehouse operations simulation tool that let managers tune algorithmic workflows before changing production behavior.",
+      "Delivered marketplace and shipping-carrier integrations on the central SaaS platform.",
+      "Led data analytics and EDI integration pipelines on AWS.",
+    ],
+  },
+  {
+    company: "PDRL",
+    title: "Junior Software Engineer → Software Engineer",
+    period: "December 2018 – July 2021",
+    location: "Nashik, India",
+    bullets: [
+      "First engineering hire; launched the company’s cloud SaaS platform for real-time drone telemetry and analytics.",
+      "Built live UAV over-the-internet flight control and video streaming pipelines.",
+      "Engineered C++ flight-controller software on STM32 microcontrollers with PID loops and an RTOS.",
+      "Built Node.js and PostgreSQL services for DGCA NPNT compliance.",
+    ],
+  },
+];
+
+const skills = [
+  {
+    label: "Cloud & infrastructure",
+    value: "AWS, Kubernetes, Docker, ArgoCD, Jenkins",
+  },
+  {
+    label: "Languages",
+    value: "TypeScript, JavaScript, Python, C++, Rust",
+  },
+  {
+    label: "AI & LLM",
+    value:
+      "Agent orchestration, sandboxed execution, evaluation frameworks, RAG and knowledge graphs",
+  },
+  {
+    label: "Frameworks",
+    value: "Node.js, Express, FastAPI, Nest.js, Next.js, React, Django, gRPC",
+  },
+  {
+    label: "Databases",
+    value: "PostgreSQL, MongoDB, MySQL, DynamoDB, Redshift, SurrealDB",
+  },
+  {
+    label: "Tools",
+    value: "Git, Linux, RabbitMQ, Kafka, Redis",
+  },
+];
+---
+
+<BaseLayout
+  title="Experience — Roshan Maind"
+  description="Seven years of backend engineering across AI infrastructure, fintech, logistics, and UAV telemetry."
+>
+  <article class="prose">
+    <p class="eyebrow">Experience</p>
+    <h1>Seven years of building production backend systems.</h1>
+    <p>
+      I work across AI infrastructure, distributed systems, developer platforms, and fintech. The
+      through-line is reliable execution: isolated environments, clear interfaces, observable
+      behavior, and systems that fail safely.
+    </p>
+
+    {roles.map((role) => (
+      <section class="role">
+        <div class="role-header">
+          <p class="role-title">
+            {role.title} <span class="role-company">· {role.company}</span>
+          </p>
+          <p class="role-period">{role.period} · {role.location}</p>
+        </div>
+        <ul>
+          {role.bullets.map((bullet) => (
+            <li>{bullet}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section>
+      <h2>Patent</h2>
+      <p>
+        <strong>Method and System for Package Movement Visibility in Warehouse Operations</strong>
+        <br />
+        Published application US20230060506A1 · March 2023
+        <br />
+        <a href="https://patents.google.com/patent/US20230060506A1/en" rel="noreferrer">
+          View the published application
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="tags">
+        {skills.map((skill) => (
+          <li>{skill.label}: {skill.value}</li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="note">
+      <p>
+        This page is a public-safe summary. A detailed resume with specific outcomes is available
+        privately on request via <a href="mailto:roshanfmaind@gmail.com">email</a> or
+        <a href="https://www.linkedin.com/in/roshan-maind-883507176/">LinkedIn</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const { frontmatter } = Astro.props;
+const { title, description, company, period } = frontmatter;
+---
+
+<BaseLayout title={`${title} — Roshan Maind`} description={description}>
+  <article class="prose">
+    <p class="eyebrow">{company} · {period}</p>
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</BaseLayout>
