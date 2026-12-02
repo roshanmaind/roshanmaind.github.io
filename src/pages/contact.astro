@@ -1,42 +1,92 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <BaseLayout
   title="Contact — Roshan Maind"
   description="Contact Roshan Maind via email or LinkedIn for engineering roles, collaborations, or detailed resume requests."
 >
-  <article class="prose">
+  <section class="hero">
     <p class="eyebrow">Contact</p>
     <h1>Let’s talk.</h1>
-    <p>
+    <p class="lead">
       The fastest way to reach me is email or LinkedIn. I’m happy to discuss backend and AI
       infrastructure roles, technical collaborations, or a detailed walkthrough of my work.
     </p>
+  </section>
 
-    <ul class="contact-list">
-      <li>
-        <span>Email</span>
-        <a href="mailto:roshanfmaind@gmail.com">roshanfmaind@gmail.com</a>
-      </li>
-      <li>
-        <span>LinkedIn</span>
-        <a href="https://www.linkedin.com/in/roshan-maind-883507176/">
-          linkedin.com/in/roshan-maind-883507176
-        </a>
-      </li>
-      <li>
-        <span>GitHub</span>
-        <a href="https://github.com/roshanmaind">github.com/roshanmaind</a>
-      </li>
-    </ul>
-
-    <div class="note">
-      <p>
-        A detailed resume and deeper case studies are available privately on request. I keep the
-        public site free of employer-specific metrics, internal system names, and personal phone
-        details.
-      </p>
+  <div class="contact-grid">
+    <div class="contact-card" data-reveal>
+      <span class="contact-icon"><Icon name="mail" size={19} /></span>
+      <span class="badge">Preferred</span>
+      <h3>Email</h3>
+      <p><a href="mailto:roshanfmaind@gmail.com">roshanfmaind@gmail.com</a></p>
+      <button class="copy-button" id="copy-email" data-email="roshanfmaind@gmail.com" type="button">
+        <Icon name="copy" size={14} /> <span>Copy</span>
+      </button>
     </div>
-  </article>
+
+    <a class="contact-card" href="https://www.linkedin.com/in/roshan-maind-883507176/" data-reveal style="--i:1">
+      <span class="contact-icon"><Icon name="linkedin" size={19} /></span>
+      <h3>LinkedIn</h3>
+      <p>linkedin.com/in/roshan-maind-883507176</p>
+      <span class="card-link">Open profile <Icon name="arrow-up-right" size={15} /></span>
+    </a>
+
+    <a class="contact-card" href="https://github.com/roshanmaind" data-reveal style="--i:2">
+      <span class="contact-icon"><Icon name="github" size={19} /></span>
+      <h3>GitHub</h3>
+      <p>github.com/roshanmaind</p>
+      <span class="card-link">Open profile <Icon name="arrow-up-right" size={15} /></span>
+    </a>
+  </div>
+
+  <section class="section" aria-labelledby="expect">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">What to expect</p>
+        <h2 id="expect">A useful first conversation.</h2>
+      </div>
+    </div>
+    <div class="focus-grid">
+      <article class="focus-card" data-reveal>
+        <span class="icon-badge"><Icon name="compass" size={21} /></span>
+        <h3>Roles</h3>
+        <p>Backend, AI infrastructure, developer platforms, and platform reliability.</p>
+      </article>
+      <article class="focus-card" data-reveal style="--i:1">
+        <span class="icon-badge"><Icon name="workflow" size={21} /></span>
+        <h3>Collaborations</h3>
+        <p>Agent infrastructure, evaluation, sandboxed execution, and developer tooling.</p>
+      </article>
+      <article class="focus-card" data-reveal style="--i:2">
+        <span class="icon-badge"><Icon name="book" size={21} /></span>
+        <h3>Resume</h3>
+        <p>A detailed resume and deeper case studies are available privately on request.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="note" data-reveal>
+    <p>For a detailed resume or a confidential walkthrough, reach out directly.</p>
+  </div>
+
+  <script>
+    const button = document.getElementById("copy-email");
+    const label = button?.querySelector("span");
+    button?.addEventListener("click", async () => {
+      const email = button.getAttribute("data-email");
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        button.classList.add("copied");
+        if (label) label.textContent = "Copied";
+        window.setTimeout(() => {
+          button.classList.remove("copied");
+          if (label) label.textContent = "Copy";
+        }, 2000);
+      } catch {}
+    });
+  </script>
 </BaseLayout>

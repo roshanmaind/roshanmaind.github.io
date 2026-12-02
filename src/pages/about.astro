@@ -1,52 +1,167 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+
+const focus = [
+  {
+    icon: "cpu",
+    title: "AI infrastructure",
+    body: "Sandboxed execution, harness abstraction, model routing, and evaluation for production agents.",
+  },
+  {
+    icon: "network",
+    title: "Distributed systems",
+    body: "Service boundaries, consistency, retries, and recovery designed for real failure modes.",
+  },
+  {
+    icon: "layers",
+    title: "Developer platforms",
+    body: "CI/CD, developer experience, and automation that removes toil without hiding behavior.",
+  },
+];
+
+const principles = [
+  {
+    title: "Isolation over convenience",
+    body: "Agents and automation run inside boundaries even when the faster path is to let them touch the host.",
+  },
+  {
+    title: "Evaluation before optimization",
+    body: "Cost and latency work only makes sense after there is a reliable accuracy signal.",
+  },
+  {
+    title: "Clear interfaces",
+    body: "A good boundary makes the happy path obvious and the failure path explicit.",
+  },
+  {
+    title: "Fail safely",
+    body: "Timeouts, retries, degraded modes, and cleanup are part of the design, not a production surprise.",
+  },
+];
 ---
 
 <BaseLayout
   title="About — Roshan Maind"
   description="Senior backend engineer in Bengaluru focused on AI infrastructure, distributed systems, and developer platforms."
 >
-  <article class="prose">
-    <p class="eyebrow">About</p>
-    <h1>Roshan Maind</h1>
-    <p>
-      I’m a senior backend engineer based in Bengaluru, India. I build infrastructure for AI
-      agents, distributed systems, and developer platforms. Most of my work sits where reliability,
-      developer experience, and applied AI meet.
-    </p>
-    <p>
-      At BitGo, I work on the internal agentic development platform: sandboxed execution,
-      task-specific harnesses, developer agents, automated code review, and evaluation. Before
-      that, I worked on fintech infrastructure at InCred Money, warehouse automation at Hopstack,
-      and UAV telemetry and flight control at PDRL.
-    </p>
-    <p>
-      I care about systems that are easy to reason about: clear interfaces, explicit failure modes,
-      observable behavior, and small pieces that compose. I’m also a named inventor on a
-      computer-vision patent for warehouse package tracking.
-    </p>
-
-    <h2>Focus areas</h2>
-    <ul>
-      <li>Agentic AI infrastructure: sandboxed execution, harness abstraction, evaluation</li>
-      <li>Distributed systems: service boundaries, consistency, retries, and recovery</li>
-      <li>Developer platforms: CI/CD, developer experience, and safe automation</li>
-      <li>Fintech infrastructure: regulated workflows, auditability, and access control</li>
-    </ul>
-
-    <h2>Elsewhere</h2>
-    <ul>
-      <li><a href="https://github.com/roshanmaind">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/roshan-maind-883507176/">LinkedIn</a></li>
-      <li><a href="mailto:roshanfmaind@gmail.com">Email</a></li>
-      <li><a href="/experience/">Experience</a> and <a href="/work/">selected work</a></li>
-    </ul>
-
-    <div class="note">
-      <p>
-        For a detailed resume or a deeper walkthrough of any project, contact me directly. I’m
-        happy to share more in a private conversation.
+  <section class="about-hero">
+    <div data-reveal>
+      <span class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        Currently at BitGo · Bengaluru, India
+      </span>
+      <h1>Roshan Maind</h1>
+      <p class="lead">
+        I’m a senior backend engineer who builds infrastructure for AI agents, distributed systems,
+        and developer platforms. Most of my work sits where reliability, developer experience, and
+        applied AI meet.
       </p>
+      <p>
+        At BitGo, I work on the internal agentic development platform: sandboxed execution,
+        task-specific harnesses, developer agents, automated code review, and evaluation. Before
+        that, I worked on fintech infrastructure at InCred Money, warehouse automation at Hopstack,
+        and UAV telemetry and flight control at PDRL.
+      </p>
+      <div class="about-links">
+        <a class="button secondary" href="https://github.com/roshanmaind">
+          <Icon name="github" size={16} /> GitHub
+        </a>
+        <a class="button secondary" href="https://www.linkedin.com/in/roshan-maind-883507176/">
+          <Icon name="linkedin" size={16} /> LinkedIn
+        </a>
+        <a class="button secondary" href="mailto:roshanfmaind@gmail.com">
+          <Icon name="mail" size={16} /> Email
+        </a>
+      </div>
     </div>
-  </article>
+    <div class="about-photo-wrap" data-reveal style="--i:1">
+      <img
+        class="about-photo"
+        src="/roshan.jpg"
+        alt="Portrait of Roshan Maind"
+        width="220"
+        height="220"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="focus">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Focus</p>
+        <h2 id="focus">Where I do my best work.</h2>
+      </div>
+    </div>
+    <div class="focus-grid">
+      {focus.map((item, index) => (
+        <article class="focus-card" data-reveal style={`--i:${index}`}>
+          <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="principles">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Principles</p>
+        <h2 id="principles">A few defaults I keep coming back to.</h2>
+      </div>
+    </div>
+    <div class="principles">
+      {principles.map((item, index) => (
+        <article class="principle" data-reveal style={`--i:${index}`}>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="patent">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Patent</p>
+        <h2 id="patent">Warehouse package visibility.</h2>
+      </div>
+    </div>
+    <p data-reveal>
+      <strong>Method and System for Package Movement Visibility in Warehouse Operations</strong>
+      <br />
+      Published application US20230060506A1 · March 2023
+      <br />
+      <a href="https://patents.google.com/patent/US20230060506A1/en" rel="noreferrer">
+        View the published application
+      </a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="elsewhere">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Elsewhere</p>
+        <h2 id="elsewhere">More context.</h2>
+      </div>
+    </div>
+    <div class="focus-grid">
+      <a class="focus-card" href="/experience/" data-reveal>
+        <span class="icon-badge"><Icon name="book" size={21} /></span>
+        <h3>Experience</h3>
+        <p>Seven years across AI infrastructure, fintech, logistics, and UAV telemetry.</p>
+      </a>
+      <a class="focus-card" href="/work/" data-reveal style="--i:1">
+        <span class="icon-badge"><Icon name="workflow" size={21} /></span>
+        <h3>Selected work</h3>
+        <p>Public-safe case studies on the systems, decisions, and outcomes behind the work.</p>
+      </a>
+      <a class="focus-card" href="/contact/" data-reveal style="--i:2">
+        <span class="icon-badge"><Icon name="send" size={21} /></span>
+        <h3>Contact</h3>
+        <p>Email or LinkedIn for roles, collaborations, or a detailed walkthrough.</p>
+      </a>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,5 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+
+const timeline = [
+  { year: "2018", company: "PDRL", role: "First engineering hire" },
+  { year: "2021", company: "Hopstack", role: "Platform engineer" },
+  { year: "2024", company: "InCred Money", role: "SWE II → III" },
+  { year: "2025", company: "BitGo", role: "AI platform" },
+];
 
 const roles = [
   {
@@ -53,31 +61,16 @@ const roles = [
 ];
 
 const skills = [
+  { icon: "cloud", label: "Cloud & infrastructure", value: "AWS, Kubernetes, Docker, ArgoCD, Jenkins" },
+  { icon: "code", label: "Languages", value: "TypeScript, JavaScript, Python, C++, Rust" },
   {
-    label: "Cloud & infrastructure",
-    value: "AWS, Kubernetes, Docker, ArgoCD, Jenkins",
-  },
-  {
-    label: "Languages",
-    value: "TypeScript, JavaScript, Python, C++, Rust",
-  },
-  {
+    icon: "cpu",
     label: "AI & LLM",
-    value:
-      "Agent orchestration, sandboxed execution, evaluation frameworks, RAG and knowledge graphs",
+    value: "Agent orchestration, sandboxed execution, evaluation, RAG and knowledge graphs",
   },
-  {
-    label: "Frameworks",
-    value: "Node.js, Express, FastAPI, Nest.js, Next.js, React, Django, gRPC",
-  },
-  {
-    label: "Databases",
-    value: "PostgreSQL, MongoDB, MySQL, DynamoDB, Redshift, SurrealDB",
-  },
-  {
-    label: "Tools",
-    value: "Git, Linux, RabbitMQ, Kafka, Redis",
-  },
+  { icon: "layers", label: "Frameworks", value: "Node.js, Express, FastAPI, Nest.js, Next.js, React, Django, gRPC" },
+  { icon: "database", label: "Databases", value: "PostgreSQL, MongoDB, MySQL, DynamoDB, Redshift, SurrealDB" },
+  { icon: "terminal", label: "Tools", value: "Git, Linux, RabbitMQ, Kafka, Redis" },
 ];
 ---
 
@@ -88,14 +81,24 @@ const skills = [
   <article class="prose">
     <p class="eyebrow">Experience</p>
     <h1>Seven years of building production backend systems.</h1>
-    <p>
+    <p class="lead">
       I work across AI infrastructure, distributed systems, developer platforms, and fintech. The
       through-line is reliable execution: isolated environments, clear interfaces, observable
       behavior, and systems that fail safely.
     </p>
 
+    <div class="timeline" data-reveal>
+      {timeline.map((item) => (
+        <div class="timeline-item">
+          <span class="timeline-year">{item.year}</span>
+          <span class="timeline-company">{item.company}</span>
+          <span class="timeline-role">{item.role}</span>
+        </div>
+      ))}
+    </div>
+
     {roles.map((role) => (
-      <section class="role">
+      <section class="role" data-reveal>
         <div class="role-header">
           <p class="role-title">
             {role.title} <span class="role-company">· {role.company}</span>
@@ -110,7 +113,7 @@ const skills = [
       </section>
     ))}
 
-    <section>
+    <section data-reveal>
       <h2>Patent</h2>
       <p>
         <strong>Method and System for Package Movement Visibility in Warehouse Operations</strong>
@@ -123,16 +126,22 @@ const skills = [
       </p>
     </section>
 
-    <section>
-      <h2>Skills</h2>
-      <ul class="tags">
+    <section data-reveal>
+      <h2>Toolbox</h2>
+      <div class="skill-grid">
         {skills.map((skill) => (
-          <li>{skill.label}: {skill.value}</li>
+          <div class="skill-card">
+            <span class="skill-icon"><Icon name={skill.icon} size={18} /></span>
+            <div>
+              <h3>{skill.label}</h3>
+              <p>{skill.value}</p>
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
 
-    <div class="note">
+    <div class="note" data-reveal>
       <p>
         This page is a public-safe summary. A detailed resume with specific outcomes is available
         privately on request via <a href="mailto:roshanfmaind@gmail.com">email</a> or

@@ -1,27 +1,52 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
 
 const caseStudies = [
   {
     href: "/work/agentic-platform/",
-    meta: "BitGo · 2025–present",
+    icon: "cpu",
+    meta: "BitGo · 2025 – present",
     title: "Agentic AI infrastructure",
     blurb:
       "Sandboxed execution, task-swappable harnesses, automated code review, and evaluation for production AI agents.",
+    tags: ["Kubernetes", "Agent harnesses", "Evaluation"],
   },
   {
     href: "/work/fintech-platform/",
-    meta: "InCred Money · 2024–2025",
+    icon: "shield",
+    meta: "InCred Money · 2024 – 2025",
     title: "Fintech platform engineering",
     blurb:
       "KYC modules, gRPC microservices, regulated approval flows, and a customer-facing investments platform.",
+    tags: ["gRPC", "KYC", "Governance"],
   },
   {
     href: "/work/logistics-telemetry/",
-    meta: "Hopstack · PDRL · 2018–2024",
+    icon: "package",
+    meta: "Hopstack · PDRL · 2018 – 2024",
     title: "Logistics and telemetry systems",
     blurb:
       "Warehouse automation, serverless analytics, live UAV control, and embedded flight-controller software.",
+    tags: ["Serverless", "Telemetry", "C++ / RTOS"],
+  },
+];
+
+const principles = [
+  {
+    icon: "shield",
+    title: "Isolation over convenience",
+    body: "Agents and automation run inside boundaries even when the faster path is to let them touch the host. Blast radius matters.",
+  },
+  {
+    icon: "bar-chart",
+    title: "Evaluation before optimization",
+    body: "Cost and latency work only makes sense after there is a reliable accuracy signal. Measure first, then tune.",
+  },
+  {
+    icon: "git-branch",
+    title: "Make failure explicit",
+    body: "Retries, timeouts, degraded modes, and cleanup are part of the design, not an afterthought discovered in production.",
   },
 ];
 ---
@@ -30,46 +55,137 @@ const caseStudies = [
   title="Selected work — Roshan Maind"
   description="Public-safe case studies on agentic AI infrastructure, fintech platforms, and logistics and telemetry systems."
 >
-  <section class="hero">
-    <p class="eyebrow">Selected work</p>
-    <h1>Systems, decisions, and outcomes.</h1>
-    <p class="lead">
-      These case studies describe the problem, the architecture, and the tradeoffs behind the
-      systems I’ve worked on. Employer-specific details and exact metrics are shared privately.
-    </p>
+  <section class="hero work-hero">
+    <div>
+      <p class="eyebrow">Selected work</p>
+      <h1>Systems, decisions, and outcomes.</h1>
+      <p class="lead">
+        These case studies describe the problem, the architecture, and the tradeoffs behind the
+        systems I’ve worked on.
+      </p>
+    </div>
+    <div class="work-map" aria-hidden="true">
+      <svg viewBox="0 0 420 360" role="presentation">
+        <defs>
+          <radialGradient id="work-map-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"></stop>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="210" cy="180" r="130" fill="url(#work-map-glow)"></circle>
+        <circle cx="210" cy="180" r="118" fill="none" stroke="var(--border)" stroke-dasharray="3 7"></circle>
+        <circle cx="210" cy="180" r="74" fill="none" stroke="var(--border)"></circle>
+        <g stroke="var(--accent)" stroke-width="1.2" opacity="0.6">
+          <path d="M210 180 L105 88"></path>
+          <path d="M210 180 L323 96"></path>
+          <path d="M210 180 L286 292"></path>
+        </g>
+        <g fill="var(--surface-solid)" stroke="var(--border)" stroke-width="1.2">
+          <circle cx="105" cy="88" r="42"></circle>
+          <circle cx="323" cy="96" r="42"></circle>
+          <circle cx="286" cy="292" r="42"></circle>
+          <circle cx="210" cy="180" r="48" fill="var(--accent-soft)" stroke="var(--accent)"></circle>
+        </g>
+        <g fill="var(--text)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" text-anchor="middle">
+          <text x="105" y="84">AI</text>
+          <text x="105" y="98">infra</text>
+          <text x="323" y="92">Fintech</text>
+          <text x="323" y="106">platforms</text>
+          <text x="286" y="288">Logistics</text>
+          <text x="286" y="302">& telemetry</text>
+          <text x="210" y="176">Backend</text>
+          <text x="210" y="190">systems</text>
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="105" cy="88" r="3"></circle>
+          <circle cx="323" cy="96" r="3"></circle>
+          <circle cx="286" cy="292" r="3"></circle>
+        </g>
+      </svg>
+    </div>
   </section>
 
-  <section aria-labelledby="case-studies">
-    <h2 id="case-studies">Case studies</h2>
-    <div class="cards">
-      {caseStudies.map((item) => (
-        <a class="card" href={item.href}>
-          <span class="meta">{item.meta}</span>
-          <h3>{item.title}</h3>
-          <p>{item.blurb}</p>
+  <section class="section" aria-labelledby="case-studies">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Case studies</p>
+        <h2 id="case-studies">Three systems, three constraints.</h2>
+      </div>
+    </div>
+    <div class="bento">
+      {caseStudies.map((item, index) => (
+        <a class="bento-card third" href={item.href} data-reveal style={`--i:${index}`}>
+          <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+          <div>
+            <span class="meta">{item.meta}</span>
+            <h3>{item.title}</h3>
+            <p>{item.blurb}</p>
+          </div>
+          <ul class="tags">
+            {item.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+          <span class="card-link">Read case study <Icon name="arrow-right" size={16} /></span>
         </a>
       ))}
     </div>
   </section>
 
-  <section aria-labelledby="open-source">
-    <h2 id="open-source">Open source</h2>
-    <div class="cards">
-      <a class="card" href="https://github.com/roshanmaind/digit-recognizer">
-        <span class="meta">C++ / CUDA</span>
+  <section class="section" aria-labelledby="open-source">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Open source</p>
+        <h2 id="open-source">From scratch, in public.</h2>
+      </div>
+    </div>
+    <a
+      class="bento-card wide"
+      href="https://github.com/roshanmaind/digit-recognizer"
+      data-reveal
+    >
+      <div class="bento-copy">
+        <span class="meta">C++ / CUDA · 2018</span>
         <h3>Digit Recognizer</h3>
         <p>
           A feed-forward neural network written from scratch, trained on MNIST with custom CUDA
           kernels and an OpenGL interface for testing and drawing digits.
         </p>
-      </a>
+        <ul class="tags">
+          <li>CUDA</li>
+          <li>cuBLAS</li>
+          <li>OpenGL</li>
+          <li>Neural networks</li>
+        </ul>
+        <span class="card-link">View on GitHub <Icon name="arrow-up-right" size={16} /></span>
+      </div>
+      <pre class="code-snippet"><code><span class="comment">// 784 → 200 → 60 → 10</span>
+for (int e = 0; e &lt; epochs; e++) &#123;
+  forward_prop(input);
+  backprop(label, e);
+&#125;</code></pre>
+    </a>
+  </section>
+
+  <section class="section" aria-labelledby="principles">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">How I work</p>
+        <h2 id="principles">A few defaults.</h2>
+      </div>
+    </div>
+    <div class="focus-grid">
+      {principles.map((item, index) => (
+        <article class="focus-card" data-reveal style={`--i:${index}`}>
+          <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
     </div>
   </section>
 
-  <div class="note">
+  <div class="note" data-reveal>
     <p>
-      I keep public case studies conservative: no internal repository names, customer data, or
-      exact employer metrics. If you need more detail for a hiring conversation, reach out via
+      Detailed walkthroughs are available privately on request via
       <a href="mailto:roshanfmaind@gmail.com">email</a> or
       <a href="https://www.linkedin.com/in/roshan-maind-883507176/">LinkedIn</a>.
     </p>

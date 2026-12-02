@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
 
 interface Props {
   title: string;
@@ -15,6 +16,15 @@ const {
 
 const site = Astro.site ?? new URL("https://roshanmaind.github.io");
 const canonical = new URL(path, site);
+
+const nav = [
+  { href: "/work/", label: "Work" },
+  { href: "/experience/", label: "Experience" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const isActive = (href: string) => path === href || path.startsWith(href);
 
 const person = {
   "@context": "https://schema.org",
@@ -45,37 +55,112 @@ const person = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f7f6f3" />
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add("js");
+        try {
+          const stored = localStorage.getItem("theme");
+          const theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">Roshan Maind</a>
-        <nav aria-label="Main">
-          <a href="/work/">Work</a>
-          <a href="/experience/">Experience</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-        </nav>
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">RM</span>
+          <span class="brand-text">Roshan Maind</span>
+        </a>
+
+        <div class="header-actions">
+          <nav aria-label="Main">
+            {nav.map((item) => (
+              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
+            <span class="theme-icon sun"><Icon name="sun" size={17} /></span>
+            <span class="theme-icon moon"><Icon name="moon" size={17} /></span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="wrap" id="main">
       <slot />
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>© {new Date().getFullYear()} Roshan Maind</p>
-        <p class="footer-links">
-          <a href="https://github.com/roshanmaind">GitHub</a>
-          <a href="https://www.linkedin.com/in/roshan-maind-883507176/">LinkedIn</a>
-          <a href="mailto:roshanfmaind@gmail.com">Email</a>
-        </p>
-        <p class="fineprint">
-          Selected work is described at a level that respects employer confidentiality.
-        </p>
+        <div class="footer-brand">
+          <span class="brand-mark small" aria-hidden="true">RM</span>
+          <div>
+            <p class="footer-name">Roshan Maind</p>
+            <p class="fineprint">Senior backend engineer · Bengaluru, India</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://github.com/roshanmaind"><Icon name="github" size={16} /> GitHub</a>
+          <a href="https://www.linkedin.com/in/roshan-maind-883507176/">
+            <Icon name="linkedin" size={16} /> LinkedIn
+          </a>
+          <a href="mailto:roshanfmaind@gmail.com"><Icon name="mail" size={16} /> Email</a>
+        </div>
+
+        <p class="footer-meta">© {new Date().getFullYear()} Roshan Maind · Built with Astro</p>
       </div>
     </footer>
+
+    <script is:inline>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0b0a09" : "#f7f6f3");
+        try {
+          localStorage.setItem("theme", theme);
+        } catch {}
+      };
+
+      toggle?.addEventListener("click", () => {
+        applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+      });
+
+      const reveal = document.querySelectorAll("[data-reveal]");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        reveal.forEach((el) => el.classList.add("is-visible"));
+      } else if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        reveal.forEach((el) => observer.observe(el));
+      } else {
+        reveal.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
   </body>
 </html>

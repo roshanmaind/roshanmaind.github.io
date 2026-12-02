@@ -1,34 +1,44 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
 
-const selected = [
+const stats = [
+  { value: "7", label: "years building backend systems" },
+  { value: "4", label: "companies: BitGo, InCred, Hopstack, PDRL" },
+  { value: "1", label: "published patent application" },
+  { value: "3", label: "domains: AI, fintech, logistics" },
+];
+
+const focus = [
   {
-    href: "/work/agentic-platform/",
-    meta: "BitGo · 2025–present",
-    title: "Agentic AI infrastructure",
-    blurb:
-      "Sandboxed execution, task-swappable harnesses, automated code review, and evaluation for production AI agents.",
+    icon: "cpu",
+    title: "AI infrastructure",
+    body: "Sandboxed execution, task harnesses, model routing, evaluation, and the feedback loops that make agents reliable.",
   },
   {
-    href: "/work/fintech-platform/",
-    meta: "InCred Money · 2024–2025",
-    title: "Fintech platform engineering",
-    blurb:
-      "KYC modules, gRPC microservices, regulated approval flows, and a customer-facing investments platform.",
+    icon: "network",
+    title: "Distributed systems",
+    body: "Service boundaries, retries, idempotency, consistency, and failure modes that are explicit rather than surprising.",
   },
   {
-    href: "/work/logistics-telemetry/",
-    meta: "Hopstack · PDRL · 2018–2024",
-    title: "Logistics and telemetry systems",
-    blurb:
-      "Warehouse automation, serverless analytics, live UAV control, and embedded flight-controller software.",
+    icon: "layers",
+    title: "Developer platforms",
+    body: "CI/CD, developer experience, and safe automation that removes toil without hiding what the system is doing.",
+  },
+];
+
+const now = [
+  {
+    title: "Building",
+    body: "Sandboxed agent execution, automated code review, and evaluation at BitGo.",
   },
   {
-    href: "https://github.com/roshanmaind/digit-recognizer",
-    meta: "Open source · C++ / CUDA",
-    title: "Digit Recognizer",
-    blurb:
-      "A feed-forward neural network written from scratch, with custom CUDA kernels and an OpenGL interface.",
+    title: "Exploring",
+    body: "Model-agnostic runtimes, task-swappable harnesses, and knowledge graphs with provenance.",
+  },
+  {
+    title: "Thinking about",
+    body: "How to measure agent quality without trading away cost, latency, or human review.",
   },
 ];
 ---
@@ -38,41 +48,237 @@ const selected = [
   description="Senior backend engineer at BitGo building AI infrastructure, distributed systems, and developer platforms."
 >
   <section class="hero">
-    <p class="eyebrow">Senior Backend Engineer</p>
-    <h1>Building infrastructure for AI agents, distributed systems, and developer platforms.</h1>
+    <span class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      Currently building agentic AI infrastructure at BitGo
+    </span>
+    <h1>
+      Building <span class="gradient-text">infrastructure</span> for AI agents,{" "}
+      <span class="serif">distributed systems</span>, and developer platforms.
+    </h1>
     <p class="lead">
-      I’m Roshan Maind, a backend engineer at BitGo. I turn experimental AI workflows into
+      I’m Roshan Maind, a senior backend engineer at BitGo. I turn experimental AI workflows into
       reliable production systems, and I care about clear interfaces, failure handling, and
       measurable outcomes.
     </p>
-    <div class="actions">
-      <a class="button" href="/work/">View selected work</a>
+    <div class="hero-actions">
+      <a class="button" href="/work/">View selected work <Icon name="arrow-right" size={17} /></a>
       <a class="button secondary" href="/experience/">Experience</a>
     </div>
-  </section>
+    <div class="hero-meta">
+      <span><Icon name="map-pin" size={15} /> Bengaluru, India</span>
+      <span><Icon name="cpu" size={15} /> AI infrastructure · distributed systems</span>
+      <span><Icon name="git-branch" size={15} /> 7 years of backend engineering</span>
+    </div>
 
-  <section aria-labelledby="selected-work">
-    <h2 id="selected-work">Selected work</h2>
-    <div class="cards">
-      {selected.map((item) => (
-        <a class="card" href={item.href}>
-          <span class="meta">{item.meta}</span>
-          <h3>{item.title}</h3>
-          <p>{item.blurb}</p>
-        </a>
+    <div class="stats" data-reveal>
+      {stats.map((stat, index) => (
+        <div class="stat" style={`--i:${index}`}>
+          <strong>{stat.value}</strong>
+          <span>{stat.label}</span>
+        </div>
       ))}
     </div>
   </section>
 
-  <section aria-labelledby="background">
-    <h2 id="background">Background</h2>
-    <p>
+  <section class="section" aria-labelledby="selected-work">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 id="selected-work">Systems, decisions, and outcomes.</h2>
+      </div>
+      <a class="card-link" href="/work/">All case studies <Icon name="arrow-up-right" size={15} /></a>
+    </div>
+
+    <div class="bento">
+      <a class="bento-card featured" href="/work/agentic-platform/" data-reveal style="--i:0">
+        <div class="bento-copy">
+          <span class="meta">BitGo · 2025 – present</span>
+          <h3>Agentic AI infrastructure</h3>
+          <p>
+            Sandboxed execution, task-swappable harnesses, automated code review, and evaluation
+            for production AI agents. The platform layer that makes agent workflows safe and
+            repeatable.
+          </p>
+          <ul class="tags">
+            <li>Kubernetes</li>
+            <li>Agent harnesses</li>
+            <li>Evaluation</li>
+            <li>Code review</li>
+          </ul>
+          <span class="card-link">Read case study <Icon name="arrow-right" size={16} /></span>
+        </div>
+        <div class="bento-visual" aria-hidden="true">
+          <svg viewBox="0 0 460 250" role="presentation">
+            <defs>
+              <marker id="arrow-agentic" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"></path>
+              </marker>
+            </defs>
+            <g fill="var(--surface-solid)" stroke="var(--border)" stroke-width="1.2">
+              <rect x="20" y="22" width="112" height="54" rx="12"></rect>
+              <rect x="174" y="22" width="112" height="54" rx="12"></rect>
+              <rect x="328" y="22" width="112" height="54" rx="12"></rect>
+              <rect x="328" y="142" width="112" height="54" rx="12"></rect>
+              <rect x="174" y="142" width="112" height="54" rx="12"></rect>
+              <rect x="20" y="142" width="112" height="54" rx="12"></rect>
+            </g>
+            <g fill="var(--text)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="middle">
+              <text x="76" y="54">Task</text>
+              <text x="230" y="54">Harness</text>
+              <text x="384" y="54">Sandbox</text>
+              <text x="384" y="174">Model</text>
+              <text x="230" y="174">Review</text>
+              <text x="76" y="174">Eval</text>
+            </g>
+            <g fill="var(--muted)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" text-anchor="middle">
+              <text x="76" y="68">issue → PR</text>
+              <text x="230" y="68">tools · context</text>
+              <text x="384" y="68">isolated</text>
+              <text x="384" y="188">providers</text>
+              <text x="230" y="188">rubrics</text>
+              <text x="76" y="188">cost · accuracy</text>
+            </g>
+            <g fill="none" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-agentic)">
+              <path d="M132 49 H166"></path>
+              <path d="M286 49 H320"></path>
+              <path d="M384 76 V134"></path>
+              <path d="M328 169 H294"></path>
+              <path d="M174 169 H140"></path>
+            </g>
+            <path d="M76 142 V84" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"></path>
+          </svg>
+        </div>
+      </a>
+
+      <a class="bento-card" href="/work/fintech-platform/" data-reveal style="--i:1">
+        <span class="icon-badge"><Icon name="shield" size={21} /></span>
+        <div>
+          <span class="meta">InCred Money · 2024 – 2025</span>
+          <h3>Fintech platform engineering</h3>
+          <p>
+            KYC modules, gRPC microservices, regulated approval flows, and a customer-facing
+            investments platform.
+          </p>
+        </div>
+        <ul class="tags">
+          <li>gRPC</li>
+          <li>Kubernetes</li>
+          <li>KYC</li>
+        </ul>
+        <span class="card-link">Read case study <Icon name="arrow-right" size={16} /></span>
+      </a>
+
+      <a class="bento-card" href="/work/logistics-telemetry/" data-reveal style="--i:2">
+        <span class="icon-badge"><Icon name="package" size={21} /></span>
+        <div>
+          <span class="meta">Hopstack · PDRL · 2018 – 2024</span>
+          <h3>Logistics and telemetry systems</h3>
+          <p>
+            Warehouse automation, serverless analytics, live UAV control, and embedded
+            flight-controller software.
+          </p>
+        </div>
+        <ul class="tags">
+          <li>Serverless</li>
+          <li>Telemetry</li>
+          <li>C++ / RTOS</li>
+        </ul>
+        <span class="card-link">Read case study <Icon name="arrow-right" size={16} /></span>
+      </a>
+
+      <a class="bento-card wide" href="https://github.com/roshanmaind/digit-recognizer" data-reveal style="--i:3">
+        <div class="bento-copy">
+          <span class="meta">Open source · C++ / CUDA</span>
+          <h3>Digit Recognizer</h3>
+          <p>
+            A feed-forward neural network written from scratch, trained on MNIST with custom CUDA
+            kernels and an OpenGL interface for testing and drawing digits.
+          </p>
+          <ul class="tags">
+            <li>CUDA</li>
+            <li>cuBLAS</li>
+            <li>OpenGL</li>
+            <li>Neural networks</li>
+          </ul>
+          <span class="card-link">View on GitHub <Icon name="arrow-up-right" size={16} /></span>
+        </div>
+        <pre class="code-snippet"><code><span class="comment">// 784 → 200 → 60 → 10</span>
+for (int e = 0; e &lt; epochs; e++) &#123;
+  forward_prop(input);
+  backprop(label, e);
+&#125;</code></pre>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="focus">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Focus</p>
+        <h2 id="focus">Where I do my best work.</h2>
+      </div>
+    </div>
+    <div class="focus-grid">
+      {focus.map((item, index) => (
+        <article class="focus-card" data-reveal style={`--i:${index}`}>
+          <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="now">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Now</p>
+        <h2 id="now">What I’m working on.</h2>
+      </div>
+    </div>
+    <div class="now-grid">
+      <div class="terminal-card" data-reveal>
+        <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <pre><code><span class="prompt">$</span> whoami
+<span class="output">roshanmaind</span>
+<span class="prompt">$</span> focus
+<span class="output">agentic infrastructure · distributed systems · developer platforms</span>
+<span class="prompt">$</span> location
+<span class="output">Bengaluru, India</span>
+<span class="prompt">$</span> currently
+<span class="output">building agentic infrastructure at BitGo</span>
+<span class="prompt">$</span> <span class="cursor"></span></code></pre>
+      </div>
+      <div class="now-list">
+        {now.map((item, index) => (
+          <div class="now-item" data-reveal style={`--i:${index + 1}`}>
+            <span class="now-dot" aria-hidden="true"></span>
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="background">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">Background</p>
+        <h2 id="background">A quick map.</h2>
+      </div>
+    </div>
+    <p class="lead" data-reveal>
       Seven years of backend experience across AI infrastructure, fintech, logistics, and UAV
       telemetry. I’ve worked at BitGo, InCred Money, Hopstack, and PDRL, and I’m a named inventor
       on a warehouse computer-vision patent.
     </p>
-    <p>
-      <a href="/about/">More about me</a> · <a href="/contact/">Get in touch</a>
-    </p>
+    <div class="hero-actions" data-reveal>
+      <a class="button secondary" href="/about/">More about me</a>
+      <a class="button secondary" href="/contact/">Get in touch</a>
+    </div>
   </section>
 </BaseLayout>
